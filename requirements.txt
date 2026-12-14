@@ -1,0 +1,6 @@
+# Python 3.10+
+python-pptx>=1.0.2
+Pillow>=10.0
+PyMuPDF>=1.24
+# External renderer: LibreOffice (soffice/libreoffice), or Windows PowerPoint + PowerShell.
+# PNG renderer: Poppler pdftoppm preferred; PyMuPDF is the fallback.

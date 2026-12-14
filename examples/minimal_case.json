@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-talk-normal",
+  "audience": "研究组会",
+  "duration_seconds": 300,
+  "slide_count": 6,
+  "mode": "template",
+  "template": "template.pptx",
+  "materials": [{"id": "mat", "path": "material.md"}],
+  "output_contract": {
+    "editable_deck": {"type": "pptx", "required": true},
+    "page_evidence": {"type": "json_and_notes", "required": true},
+    "render_preview": {"type": "pdf_png", "required": true},
+    "version_record": {"type": "json", "required": true},
+    "nested_preserved_field": {"arbitrary_key": [1, 2, 3]}
+  }
+}

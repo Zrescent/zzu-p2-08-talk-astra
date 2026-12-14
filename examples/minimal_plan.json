@@ -1,0 +1,110 @@
+{
+  "case_id": "synthetic-talk-normal",
+  "title": "干预 X 的主要终点与解释边界（合成演示）",
+  "mode": "template",
+  "template_path": "template.pptx",
+  "source_deck_path": null,
+  "default_layout": "Title and Content",
+  "goal": "让研究组会听众判断主要终点证据是否足以支持继续研究，并明确探索性关联不能解释为因果。",
+  "audience": {
+    "id": "lab-meeting",
+    "name": "研究组会",
+    "knowledge": "熟悉平行对照、置信区间和探索性分析，关注设计细节与下一步实验。",
+    "decision": "确定需要补做的验证，而非评价临床转化价值。"
+  },
+  "constraints": {"duration_seconds": 300, "slide_count": 6, "language": "zh-CN"},
+  "timing": {"qa_reserve_seconds": 15, "buffer_seconds": 10},
+  "sources": [
+    {"id": "mat", "path": "material.md", "kind": "text", "title": "合成自测材料"}
+  ],
+  "facts_ledger": [
+    {
+      "fact_id": "F1",
+      "statement": "每组 n=6，共 12 个合成观测单位；未设置外部验证队列。",
+      "status": "reported",
+      "source_refs": [{"source_id": "mat", "locator": "L4（文件第5行）", "kind": "methods"}]
+    },
+    {
+      "fact_id": "F2",
+      "statement": "第28天对照组均值42分、干预组57分；差值15分，95% CI 4–26分，p=0.012。",
+      "status": "reported",
+      "source_refs": [{"source_id": "mat", "locator": "L5–L6（文件第6–7行）", "kind": "result"}]
+    },
+    {
+      "fact_id": "F3",
+      "statement": "生物标志物Z与主要终点相关系数r=0.61；未做干预或中介分析。",
+      "status": "reported",
+      "source_refs": [{"source_id": "mat", "locator": "L7（文件第8行）", "kind": "exploratory_result"}]
+    },
+    {
+      "fact_id": "F4",
+      "statement": "样本量小、单一合成模型、随访28天；不能推断临床获益或因果关系。",
+      "status": "reported",
+      "source_refs": [{"source_id": "mat", "locator": "L8（文件第9行）", "kind": "limitation"}]
+    }
+  ],
+  "selection": [
+    {"candidate_id": "C1", "title": "研究问题与主要终点", "necessity": "high", "evidence_strength": "strong", "time_cost_seconds": 35, "decision": "keep", "reason": "定义判断任务和主要终点，是理解后续结果的必要前提。"},
+    {"candidate_id": "C2", "title": "对照设计与样本量", "necessity": "high", "evidence_strength": "strong", "time_cost_seconds": 55, "decision": "keep", "reason": "组会需要复核设计与每组n=6，直接决定证据解释。"},
+    {"candidate_id": "C3", "title": "主要终点及不确定度", "necessity": "high", "evidence_strength": "strong", "time_cost_seconds": 55, "decision": "keep", "reason": "同时报告均值、差值、置信区间和p值，是核心判断依据。"},
+    {"candidate_id": "C4", "title": "标志物Z探索性关联", "necessity": "medium", "evidence_strength": "weak", "time_cost_seconds": 25, "decision": "merge", "reason": "仅作为下一步假设并入讨论，不单独占页，避免挤出主要终点。"},
+    {"candidate_id": "C5", "title": "未复核参数扫描", "necessity": "low", "evidence_strength": "weak", "time_cost_seconds": 90, "decision": "drop", "reason": "来源明示未复核，且90秒时间成本高；不采用其数值。"},
+    {"candidate_id": "C6", "title": "外部效度与因果边界", "necessity": "high", "evidence_strength": "strong", "time_cost_seconds": 50, "decision": "keep", "reason": "限制高风险结论的外推，并给问答提供无法回答的边界。"}
+  ],
+  "slides": [
+    {
+      "slide_id": "S1", "role": "title", "title": "干预 X：主要终点与解释边界", "core_claim": "合成演示：以主要终点决定是否继续验证",
+      "key_points": ["研究组会｜6页｜300秒", "所有数值均来自合成自测材料"],
+      "candidate_ids": ["C1"], "fact_ids": [], "source_refs": [], "layout": "Title Slide",
+      "speaking_seconds": 25, "transition_seconds": 5,
+      "script": "各位好，这次只用六页讨论一个判断：干预X在这组合成数据中是否显示值得继续验证的主要终点信号。所有数字都来自输入材料，不代表现实研究结论。",
+      "transition": "先把要回答的问题和主要终点固定下来。", "risk_level": "low", "qa": []
+    },
+    {
+      "slide_id": "S2", "role": "question", "title": "先固定问题，再查看结果", "core_claim": "主要判断限定为第28天评分，探索性关联另列",
+      "key_points": ["对象：合成模型Y", "比较：干预X与平行对照", "主要终点：第28天合成评分"],
+      "candidate_ids": ["C1"], "fact_ids": [], "source_refs": [{"source_id": "mat", "locator": "L2–L3（文件第3–4行）", "kind": "objective_methods"}],
+      "speaking_seconds": 35, "transition_seconds": 5,
+      "script": "材料预先指定了两组平行对照和第28天评分这一主要终点。因此后面的判断只围绕这个终点展开。标志物Z属于探索性结果，不能顶替主要终点，也不能因为相关就写成机制。",
+      "transition": "这一比较能说到什么程度，先看设计和样本量。", "risk_level": "low", "qa": []
+    },
+    {
+      "slide_id": "S3", "role": "methods", "title": "设计可解释，但样本量很小", "core_claim": "每组n=6且无外部验证，结论只适用于合成数据",
+      "key_points": ["两组平行对照", "每组n=6，共12个观测单位", "双侧检验；无外部验证队列"],
+      "candidate_ids": ["C2"], "fact_ids": ["F1"], "source_refs": [{"source_id": "mat", "locator": "L3–L4（文件第4–5行）", "kind": "methods"}],
+      "speaking_seconds": 50, "transition_seconds": 5,
+      "script": "设计上采用两组平行对照和双侧检验，主要终点清楚。需要同时看到，每组只有六个合成观测单位，也没有外部验证队列。所以即使主要终点达到统计显著，也只能说明这组合成数据中的组间差异，不能外推到其他模型，更不能推断临床效果。",
+      "transition": "在这个限制下，读取主要终点的效应量和区间。", "risk_level": "medium",
+      "qa": [{"question": "每组六个观测单位是否足够？", "answer": "材料没有样本量估算，不能宣称充分；这里只如实报告置信区间。", "limitation": "无预设功效计算且样本量小。", "unanswerable_boundary": "无法由现有材料回答更大样本中的效应保持概率。", "source_refs": [{"source_id": "mat", "locator": "L4、L8", "kind": "methods_limitations"}]}]
+    },
+    {
+      "slide_id": "S4", "role": "results", "title": "主要终点改善，并保留不确定度", "core_claim": "差值15分，95% CI 4–26分；不是临床疗效证据",
+      "key_points": ["对照42分；干预57分", "组间差值15分", "95% CI 4–26分；p=0.012"],
+      "candidate_ids": ["C3"], "fact_ids": ["F2"], "source_refs": [{"source_id": "mat", "locator": "L5–L6（文件第6–7行）", "kind": "primary_result"}],
+      "visual": {"kind": "source_figure", "path": "figure.png", "caption": "合成均值对照图；数值来自L5，不表示误差棒"},
+      "speaking_seconds": 55, "transition_seconds": 5,
+      "script": "第28天对照组均值是42分，干预组是57分，组间差值15分。95%置信区间为4到26分，p值0.012。区间没有跨零，但宽度提示估计仍不精确。图中只比较两个均值，没有误差棒，不能从图上读取个体变异。这个结果支持继续验证，不支持临床疗效结论。",
+      "transition": "主要结果之外，还要阻止探索性关联被过度解释。", "risk_level": "high",
+      "qa": [{"question": "能否据此宣称干预X具有临床获益？", "answer": "不能。这里只报告合成模型Y第28天评分的组间差异及其置信区间。", "limitation": "单一合成模型、每组n=6、无外部验证。", "unanswerable_boundary": "材料无法回答临床获益、长期效果和跨模型可重复性。", "source_refs": [{"source_id": "mat", "locator": "L5–L6、L8", "kind": "result_limitations"}]}]
+    },
+    {
+      "slide_id": "S5", "role": "limitations", "title": "相关只生成假设，不证明机制", "core_claim": "r=0.61是探索性关联；外部效度和因果问题仍未回答",
+      "key_points": ["标志物Z与终点相关：r=0.61", "未做干预或中介分析", "单模型、短随访、无外部验证"],
+      "candidate_ids": ["C4", "C6"], "fact_ids": ["F3", "F4"], "source_refs": [{"source_id": "mat", "locator": "L7–L8（文件第8–9行）", "kind": "exploratory_limitations"}],
+      "speaking_seconds": 50, "transition_seconds": 5,
+      "script": "标志物Z与主要终点的相关系数是0.61，这只提供下一步假设。材料没有做Z的干预，也没有中介分析，因此不能说Z介导了干预效应。加上单一模型、28天随访和无外部验证，当前无法回答机制、长期效果和跨场景适用性。",
+      "transition": "因此结论落在继续验证，而不是扩大适用范围。", "risk_level": "medium",
+      "qa": [{"question": "是否证明标志物Z是作用机制？", "answer": "没有；r=0.61只表示相关，未做干预或中介分析。", "limitation": "探索性相关分析不能识别因果。", "unanswerable_boundary": "无法回答改变Z是否会改变主要终点。", "source_refs": [{"source_id": "mat", "locator": "L7–L8", "kind": "exploratory_limitations"}]}]
+    },
+    {
+      "slide_id": "S6", "role": "conclusion", "title": "结论：保留信号，收窄解释", "core_claim": "主要终点支持继续验证；机制与外部效度留待新实验",
+      "key_points": ["复述差值与95% CI", "下一步：扩大样本并设外部验证", "不采用未复核参数扫描数值"],
+      "candidate_ids": ["C3", "C6"], "fact_ids": ["F2", "F4"], "source_refs": [{"source_id": "mat", "locator": "L5–L6、L8–L9", "kind": "result_limitations_selection"}],
+      "speaking_seconds": 35, "transition_seconds": 0,
+      "script": "结论有两层：这组合成数据的主要终点差异为15分，置信区间4到26分，可以支持继续验证；但机制、临床获益和外部效度都没有被回答。下一步应扩大样本并设置外部验证。未复核的参数扫描不进入结论。",
+      "transition": "", "risk_level": "low", "qa": []
+    }
+  ],
+  "uncertainties": ["所有数值都是合成自测数据，不得用于现实科学或临床判断。"],
+  "limitations": ["位图只显示两个均值，没有个体点或误差棒。", "结构校验不替代对材料原文与讲稿的人工复核。"]
+}
